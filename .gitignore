@@ -1,0 +1,12 @@
+node_modules/
+var/
+.wrangler/
+cloudflare/generated/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+dataset.zip
+coverage/
+*.log

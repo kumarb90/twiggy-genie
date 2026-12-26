@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Twiggy Genie · Food concierge</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#genie" aria-label="Twiggy Genie home">
+      <span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 20h26c-1 9-6 14-13 14S8 29 7 20Z" fill="currentColor"/><path d="M13 15c-4-5 5-5 2-10m6 10c-4-5 5-5 2-10m5 10c-3-4 4-5 3-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span>Twiggy <b>Genie</b><small>FOOD CONCIERGE</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button data-page="genie" class="nav active">Genie chat</button>
+      <button data-page="explore" class="nav">Explore food</button>
+      <button data-page="orders" class="nav">Orders</button>
+    </nav>
+    <button id="account" class="account"><span class="avatar">G</span><span id="account-name">Guest</span><span aria-hidden="true">⌄</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL FOOD ASSISTANT</div>
+        <h1>Good food, <em>your way.</em></h1>
+        <p>Tell Genie what you’re craving. We’ll find a safe match and help you order.</p>
+        <div class="location"><span class="pin">●</span> <span id="city-label">Bengaluru</span><button id="edit-location">Change</button></div>
+      </div>
+      <img class="hero-art" src="/bowl.svg" alt="">
+    </section>
+    <div id="genie-page" class="page">
+      <div class="workspace">
+        <section class="panel chat-panel">
+          <div class="panel-head"><div><div class="kicker">CONVERSATION</div><h2>Genie chat</h2></div><span class="live"><i></i> Ready</span></div>
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="message assistant"><span class="bot">✦</span><div class="bubble"><b>Hi, I’m Genie.</b><p>I can find meals around your diet, allergies, budget and delivery time. What sounds good today?</p></div></div>
+          </div>
+          <div id="suggestions" class="suggestions">
+            <button>Spicy vegetarian food under ₹300</button>
+            <button>Find a mild Jain meal</button>
+            <button>Show my cart</button>
+          </div>
+          <form id="chat-form" class="composer">
+            <input id="chat-input" maxlength="1500" placeholder="Ask Genie about a meal…" autocomplete="off" aria-label="Message Genie" required>
+            <button class="primary" type="submit" aria-label="Send message">Send <span>↗</span></button>
+          </form>
+          <div class="hint">Genie checks your preferences and asks before placing an order.</div>
+        </section>
+        <aside class="side">
+          <section class="panel cart-panel">
+            <div class="panel-head"><div><div class="kicker">LIVE CART</div><h2>Your basket</h2></div><span class="round-icon">▤</span></div>
+            <div id="cart-content"></div>
+          </section>
+          <section class="panel preference-panel">
+            <div class="kicker">PERSONAL SETTINGS</div><h3>Your preferences</h3>
+            <div id="preferences"></div><button class="text-btn" id="edit-profile">Edit profile →</button>
+          </section>
+          <section id="live-order" class="panel order-panel" hidden><div class="kicker">LIVE TRACKING</div><h3>Latest order</h3><div id="order-status"></div></section>
+        </aside>
+      </div>
+    </div>
+    <section id="explore-page" class="page panel content-page" hidden>
+      <div class="kicker">CATALOGUE</div><h2>Explore food</h2>
+      <form id="search-form" class="search-form">
+        <input id="search-cuisine" placeholder="Cuisine, e.g. Chinese" aria-label="Cuisine">
+        <input id="search-price" type="number" min="1" placeholder="Max price ₹" aria-label="Maximum price">
+        <button class="primary">Search</button>
+      </form>
+      <div id="catalogue" class="catalogue"></div>
+      <div id="menu"></div>
+    </section>
+    <section id="orders-page" class="page panel content-page" hidden><div class="kicker">HISTORY</div><h2>Your orders</h2><div id="orders-list"></div></section>
+    <section id="profile-page" class="page panel content-page" hidden>
+      <div class="kicker">ACCOUNT</div><h2>Profile &amp; preferences</h2>
+      <form id="profile-form" class="profile-form">
+        <label>City<select id="profile-city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+        <label>Delivery address<input id="profile-address" maxlength="300" required></label>
+        <label>Diet<select id="profile-diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non vegetarian</option></select></label>
+        <label>Allergens (comma separated)<input id="profile-allergens" placeholder="peanut, dairy"></label>
+        <label>Default budget (₹)<input id="profile-budget" type="number" min="1" max="100000" required></label>
+        <label>Latitude (optional)<input id="profile-lat" type="number" min="-90" max="90" step="any"></label>
+        <label>Longitude (optional)<input id="profile-lng" type="number" min="-180" max="180" step="any"></label>
+        <button class="primary">Save preferences</button>
+      </form>
+      <div class="auth-section"><h3>Account access</h3><p>Sign in or create an account to keep your preferences across sessions.</p>
+        <form id="auth-form" class="profile-form">
+          <label>Email<input id="email" type="email" required autocomplete="email"></label>
+          <label>Password<input id="password" type="password" minlength="8" required autocomplete="current-password"></label>
+          <div class="auth-actions"><button class="primary" name="action" value="login">Sign in</button><button class="secondary" name="action" value="signup">Create account</button></div>
+        </form>
+        <button id="logout" class="text-btn">Sign out</button>
+      </div>
+    </section>
+    <div id="notice" role="status" class="notice" hidden></div>
+  </main>
+  <footer><span>Twiggy Genie</span><span>Built for safer food ordering · MCP connected</span></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

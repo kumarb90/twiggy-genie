@@ -1,0 +1,3 @@
+Twiggy Genie finds meals, edits a live basket, and orders only after a safe checkout preview.
+It uses Express, SQLite and the official MCP SDK for authenticated tools and a streaming web chat.
+Next I would add preference memory and a shared database for multiple service instances.
